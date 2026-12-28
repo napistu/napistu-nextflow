@@ -5,7 +5,7 @@ nextflow.enable.dsl=2
 
 include { COPY_TEST_DATA; INTEGRATE_TEST_REACTOME } from '../modules/local/test_data'
 include { DROP_COFACTORS } from '../modules/local/refine'
-include { EXPORT_IGRAPH; EXPORT_DISTANCES; EXPORT_SBML_DFS_TABLES } from '../modules/local/exporter'
+include { EXPORT_NAPISTU_GRAPH; EXPORT_DISTANCES; EXPORT_SBML_DFS_TABLES } from '../modules/local/exporter'
 include { CREATE_TARFILES } from '../modules/local/bash'
 
 workflow TEST_PATHWAY {
@@ -25,7 +25,7 @@ workflow TEST_PATHWAY {
     }
     
     // Export igraph
-    igraph = EXPORT_IGRAPH(final_sbml_dfs)
+    igraph = EXPORT_NAPISTU_GRAPH(final_sbml_dfs)
     
     // Export distances (with limited steps for faster testing)
     distances = EXPORT_DISTANCES(igraph)

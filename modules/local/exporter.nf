@@ -1,5 +1,5 @@
 // Export and packaging CLI calls
-process EXPORT_IGRAPH {
+process EXPORT_NAPISTU_GRAPH {
     memory '16.GB'
     time '1.h'
     
@@ -11,7 +11,7 @@ process EXPORT_IGRAPH {
     
     script:
     """
-    python -m napistu exporter export_igraph \\
+    python -m napistu exporter export_napistu_graph \\
         -g regulatory \\
         -w mixed \\
         ${sbml_dfs} \\
