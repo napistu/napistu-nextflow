@@ -3,7 +3,7 @@ include { INGEST_REACTOME; INGEST_STRING; INGEST_TRRUST; INGEST_BIGG; INGEST_HPA
 include { INTEGRATE_REACTOME; INTEGRATE_STRING_DB; INTEGRATE_TRRUST; INTEGRATE_BIGG; INTEGRATE_REACTOME_FI; INTEGRATE_INTACT; INTEGRATE_OMNIPATH; CREATE_DOGMA } from '../modules/local/integration'
 include { UNCOMPARTMENTALIZE_MODEL; DROP_COFACTORS; FILTER_HPA_COMPARTMENTS } from '../modules/local/refine'
 include { CREATE_CONSENSUS } from '../modules/local/consensus'
-include { EXPORT_IGRAPH; EXPORT_DISTANCES } from '../modules/local/exporter'
+include { EXPORT_NAPISTU_GRAPH; EXPORT_DISTANCES } from '../modules/local/exporter'
 include { CREATE_TARFILES } from '../modules/local/bash'
 
 workflow NAPISTU_CONSENSUS {
@@ -99,7 +99,7 @@ workflow NAPISTU_CONSENSUS {
     }
     
     // Export results
-    igraph = EXPORT_IGRAPH(final_sbml_dfs)
+    igraph = EXPORT_NAPISTU_GRAPH(final_sbml_dfs)
     distances = EXPORT_DISTANCES(igraph)
     tar_files = CREATE_TARFILES(final_sbml_dfs, igraph, distances)
     
